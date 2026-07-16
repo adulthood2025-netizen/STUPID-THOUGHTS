@@ -51,25 +51,22 @@ let escapeCount = 0;
 
 function moveButton() {
 
-    const padding = 20;
+    const rect = yesBtn.getBoundingClientRect();
 
-    const width = yesBtn.offsetWidth;
-    const height = yesBtn.offsetHeight;
+    const btnWidth = rect.width;
+    const btnHeight = rect.height;
 
-    const maxX =
-        window.innerWidth - width - padding;
+    const margin = 20;
 
-    const maxY =
-        window.innerHeight - height - padding;
+    const maxX = window.innerWidth - btnWidth - margin;
+    const maxY = window.innerHeight - btnHeight - margin;
 
-    const x =
-        Math.random() * (maxX - padding) + padding;
+    const x = Math.floor(Math.random() * (maxX - margin)) + margin;
+    const y = Math.floor(Math.random() * (maxY - margin)) + margin;
 
-    const y =
-        Math.random() * (maxY - padding) + padding;
+    yesBtn.style.left = `${x}px`;
+    yesBtn.style.top = `${y}px`;
 
-    yesBtn.style.left = x + "px";
-    yesBtn.style.top = y + "px";
 
     escapeCount++;
 
@@ -94,10 +91,7 @@ function moveButton() {
 
 moveButton();
 
-yesBtn.addEventListener(
-    "mouseenter",
-    moveButton
-);
+yesBtn.addEventListener("mouseover", moveButton);
 
 yesBtn.addEventListener(
     "touchstart",
